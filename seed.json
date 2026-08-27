@@ -1,0 +1,26 @@
+{
+  "project_name": "Workspace App (Riwi Co. S.A.S.)",
+  "entities": {
+    "User": "Representa al empleado en la plataforma.",
+    "Channel": "Representa una sala de chat o conversación directa.",
+    "Message": "Representa un mensaje enviado dentro de un canal.",
+    "Connection (User-Channel)": "Tabla intermedia para relaciones de muchos a muchos."
+  },
+  "relationships": {
+    "User-Channel": "N:M (Muchos a Muchos). Un usuario pertenece a múltiples canales y un canal tiene múltiples usuarios. Resuelto con la tabla rw_conect.",
+    "Channel-Message": "1:N (Uno a Muchos). Un canal contiene muchos mensajes.",
+    "User-Message": "1:N (Uno a Muchos). Un usuario puede enviar muchos mensajes."
+  },
+  "business_rules": {
+    "isolation": "Ningún usuario puede leer mensajes de canales a los que no pertenece (Aplicado vía RLS).",
+    "soft_delete": "Los mensajes no se eliminan físicamente por motivos de auditoría.",
+    "unique_member": "Un usuario solo puede estar vinculado a un mismo canal una vez (Aplicado vía índice único parcial en rw_conect)."
+  },
+  "normalization_process": {
+    "UNF": "Teníamos una tabla con (User, Channel, Message, MessageContent). Repetía la información del canal y el usuario por cada mensaje enviado.",
+    "1NF": "Se aseguraron atributos atómicos. El mensaje ya no es una lista dentro de la tabla. Todo tiene llave primaria.",
+    "2NF": "Se eliminó la dependencia parcial. El nombre del canal dependía solo del ID del canal, no del mensaje. Se crearon tablas separadas: rw_users, rw_channel, rw_messages.",
+    "3NF": "Se eliminó la dependencia transitiva. No guardamos el nombre del usuario directamente en la tabla de mensajes, solo guardamos rw_message_sent_by (FK) que apunta a rw_users."
+  },
+  "seed_data_instructions": "Para cargar datos reales a la base de datos de PostgreSQL, se debe ejecutar el archivo db_seed.js suministrado en la raíz del proyecto, el cual insertará usuarios iniciales, canales y conectará los IDs correctamente cumpliendo con la estructura relacional detallada arriba."
+}

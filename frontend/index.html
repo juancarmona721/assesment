@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajería & Copiloto IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <nav class="navbar" id="navbar" style="display: none;">
+        <div class="nav-content">
+            <h1 class="logo">Workspace App</h1>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span id="user-display" class="user-badge"></span>
+                <button class="btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="logout()">Cerrar sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Professional Login/Register Screen -->
+    <div class="auth-container" id="auth-view">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Bienvenido a Workspace</h2>
+                <p id="auth-subtitle">Ingresa a tu cuenta para continuar</p>
+            </div>
+            
+            <form id="auth-form" onsubmit="event.preventDefault(); submitAuth();">
+                <div class="form-group">
+                    <label for="auth-user">Usuario</label>
+                    <input type="text" id="auth-user" placeholder="Ej. jperez" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="auth-pass">Contraseña</label>
+                    <input type="password" id="auth-pass" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                
+                <div id="auth-error" class="auth-error" style="display: none;"></div>
+                
+                <button type="submit" class="btn-primary auth-submit" id="auth-submit-btn">Iniciar Sesión</button>
+            </form>
+            
+            <div class="auth-footer">
+                <span id="auth-toggle-text">¿No tienes cuenta?</span>
+                <a href="#" onclick="toggleAuthMode()">Regístrate aquí</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="layout-container" id="app" style="display: none;">
+        
+        <!-- Canales (Izquierda) -->
+        <aside class="sidebar">
+            <div class="panel-header">
+                <h2>Compañeros</h2>
+            </div>
+            <ul class="user-list" id="channel-list">
+                <!-- Dinámico desde JS -->
+            </ul>
+        </aside>
+        
+        <!-- Chat Normal (Centro) -->
+        <main class="chat-main">
+            <div class="panel-header">
+                <h2>Chat Central</h2>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="empty-state">Selecciona un usuario para enviar un mensaje...</div>
+                </div>
+                <div class="input-area">
+                    <input type="text" id="message-input" placeholder="Escribe un mensaje al canal...">
+                    <button class="btn-primary" onclick="sendMessage()">Enviar</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Copiloto RAG (Derecha) -->
+        <aside class="copilot-sidebar">
+            <div class="panel-header copilot-header">
+                <h2>Copiloto IA (RAG)</h2>
+            </div>
+            <div class="copilot-container">
+                <div class="bot-messages" id="bot-messages">
+                    <div class="empty-state small-text">Pregúntame sobre cualquier cosa hablada en este canal.</div>
+                </div>
+                <div class="input-area input-sm">
+                    <input type="text" id="bot-input" placeholder="Pregunta a la IA...">
+                    <button class="btn-ai" onclick="askCopilot()">Consultar</button>
+                </div>
+            </div>
+        </aside>
+        
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
